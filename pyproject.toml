@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skydive-relay"
+version = "0.1.0"
+description = "Send instructions to ChatGPT Skydive from a terminal, Python or another local program."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["comtypes==1.5.1; sys_platform == 'win32'"]
+license-files = ["THIRD_PARTY_NOTICES.md"]
+
+[project.urls]
+Repository = "https://github.com/LucianoAdonis/skydive-relay"
+
+[project.scripts]
+skydive-relay = "skydive_relay.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+skydive_relay = ["Composer.swift"]
